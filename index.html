@@ -1,0 +1,229 @@
+<div class="header">
+
+<img src="logo.png"
+style="
+width:120px;
+height:120px;
+background:white;
+padding:5px;
+border-radius:50%;
+margin-bottom:10px;
+">
+
+<h1>ITZ Medical Laboratory</h1>
+
+<p>Fast • Accurate • Trusted</p>
+
+</div>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITZ Medical Laboratory</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+margin:0;
+}
+
+.header{
+background:#0d6efd;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:5px;
+font-size:16px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
+}
+
+.location-btn{
+background:#0d6efd;
+color:white;
+}
+
+.whatsapp-btn{
+background:#25D366;
+color:white;
+}
+
+.contact{
+text-align:center;
+padding:20px;
+background:#eef3ff;
+margin-top:20px;
+}
+
+.footer{
+text-align:center;
+padding:15px;
+color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>ITZ Medical Laboratory</h1>
+<p>Fast • Accurate • Trusted</p>
+</div>
+
+<div class="container">
+
+<h2>Book Appointment</h2>
+
+<input type="text" id="name" placeholder="Patient Name" required>
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="tel" id="mobile" placeholder="Mobile Number">
+
+<input type="text" id="test" placeholder="Required Test">
+
+<input type="date" id="date">
+
+<textarea id="address" rows="3" placeholder="Home Collection Address"></textarea>
+
+<input type="hidden" id="location">
+
+<button class="location-btn" onclick="getLocation()" type="button">
+📍 Share My Location
+</button>
+
+<button class="whatsapp-btn" onclick="sendWhatsApp()" type="button">
+📲 Book Appointment
+</button>
+
+</div>
+
+<div class="contact">
+<h3>Contact Us</h3>
+
+<p>📞 83008 13917</p>
+
+<p>✉️ itzmedicallaboratory@gmail.com</p>
+
+<p>
+6/A Sampathotta Salai,<br>
+Opp. Cresent Girls High School,<br>
+Bangala Thottam,<br>
+Nagore - 611002
+</p>
+
+</div>
+
+<div class="footer">
+© ITZ Medical Laboratory
+</div>
+
+<script>
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lng = position.coords.longitude;
+
+let mapLink =
+"https://maps.google.com/?q="+lat+","+lng;
+
+document.getElementById("location").value = mapLink;
+
+alert("Location Added Successfully");
+
+});
+
+}else{
+
+alert("Location Not Supported");
+
+}
+
+}
+
+function sendWhatsApp(){
+
+let name =
+document.getElementById("name").value;
+
+let age =
+document.getElementById("age").value;
+
+let gender =
+document.getElementById("gender").value;
+
+let mobile =
+document.getElementById("mobile").value;
+
+let test =
+document.getElementById("test").value;
+
+let date =
+document.getElementById("date").value;
+
+let address =
+document.getElementById("address").value;
+
+let location =
+document.getElementById("location").value;
+
+let message =
+"ITZ Medical Laboratory Appointment%0A%0A"+
+"Patient Name: "+name+"%0A"+
+"Age: "+age+"%0A"+
+"Gender: "+gender+"%0A"+
+"Mobile: "+mobile+"%0A"+
+"Required Test: "+test+"%0A"+
+"Appointment Date: "+date+"%0A"+
+"Address: "+address+"%0A"+
+"Location: "+location;
+
+window.open(
+"https://wa.me/918300813917?text="+message,
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+</html>
